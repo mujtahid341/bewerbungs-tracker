@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
+from .forms import ApplicationForm
 from .models import Application
 
 
@@ -8,3 +9,14 @@ from .models import Application
 def application_list(request):
     applications = Application.objects.filter(owner=request.user)
     return render(request, "applications/list.html", {"applications": applications})
+
+
+@login_required(login_url="admin:login")
+def application_add(request):
+    form = ApplicationForm(request.POST or None)
+    if form.is_valid():
+        application = form.save(commit=False)
+        application.owner = request.user
+        application.save()
+        return redirect("application_list")
+    return render(request, "applications/form.html", {"form": form})
