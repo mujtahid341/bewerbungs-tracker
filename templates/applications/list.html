@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>My Applications</h2>
+  <table class="table">
+    <tr><th>Company</th><th>City</th><th>Status</th></tr>
+    {% for application in applications %}
+      <tr>
+        <td>{{ application.company }}</td>
+        <td>{{ application.city }}</td>
+        <td>{{ application.get_status_display }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No applications yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}
