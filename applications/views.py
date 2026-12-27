@@ -5,13 +5,13 @@ from .forms import ApplicationForm
 from .models import Application
 
 
-@login_required(login_url="admin:login")
+@login_required
 def application_list(request):
     applications = Application.objects.filter(owner=request.user)
     return render(request, "applications/list.html", {"applications": applications})
 
 
-@login_required(login_url="admin:login")
+@login_required
 def application_add(request):
     form = ApplicationForm(request.POST or None)
     if form.is_valid():
@@ -22,7 +22,7 @@ def application_add(request):
     return render(request, "applications/form.html", {"form": form}) 
 
 
-@login_required(login_url="admin:login")
+@login_required
 def application_edit(request, pk):
     application = get_object_or_404(Application, pk=pk, owner=request.user)
     form = ApplicationForm(request.POST or None, instance=application)
@@ -32,7 +32,7 @@ def application_edit(request, pk):
     return render(request, "applications/form.html", {"form": form})
 
 
-@login_required(login_url="admin:login")
+@login_required
 def application_delete(request, pk):
     application = get_object_or_404(Application, pk=pk, owner=request.user)
     if request.method == "POST":
