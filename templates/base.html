@@ -16,7 +16,10 @@
           <button class="btn btn-outline-light btn-sm">Logout ({{ user.username }})</button>
         </form>
       {% else %}
+      <div>
         <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Login</a>
+        <a class="btn btn-light btn-sm" href="{% url 'signup' %}">Sign up</a>
+      </div>
       {% endif %}
     </div>
   </nav>
