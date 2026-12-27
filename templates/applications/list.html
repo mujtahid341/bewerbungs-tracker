@@ -2,6 +2,7 @@
 
 {% block content %}
   <h2>My Applications</h2>
+  <a href="{% url 'application_add' %}" class="btn btn-primary mb-3">Add application</a>
   <table class="table">
     <tr><th>Company</th><th>City</th><th>Status</th></tr>
     {% for application in applications %}
