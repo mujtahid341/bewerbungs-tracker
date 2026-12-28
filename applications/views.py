@@ -8,7 +8,11 @@ from .models import Application
 @login_required
 def application_list(request):
     applications = Application.objects.filter(owner=request.user)
-    return render(request, "applications/list.html", {"applications": applications})
+    counts = []
+    for value, label in Application.STATUS_CHOICES:
+        counts.append((label, applications.filter(status=value).count()))
+    context = {"applications": applications, "counts": counts}
+    return render(request, "applications/list.html", context)
 
 
 @login_required
