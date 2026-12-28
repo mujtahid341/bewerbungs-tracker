@@ -8,8 +8,14 @@
   </div>
 {% endfor %}
   <div class="row mb-3">
+    <div class="col-6 col-md mb-2">
+        <div class="card text-center p-3 bg-dark text-white">
+          <h3>{{ applications|length }}</h3>
+          <div>Total</div>
+        </div>
+      </div>
     {% for label, total in counts %}
-      <div class="col-6 col-md-3 mb-2">
+      <div class="col-6 col-md mb-2">
         <div class="card text-center p-3">
           <h3>{{ total }}</h3>
           <div>{{ label }}</div>
