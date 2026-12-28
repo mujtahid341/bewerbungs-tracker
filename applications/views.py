@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ApplicationForm
 from .models import Application
+from django.utils import timezone 
 
 
 @login_required
@@ -10,8 +11,9 @@ def application_list(request):
     applications = Application.objects.filter(owner=request.user)
     counts = []
     for value, label in Application.STATUS_CHOICES:
-        counts.append((label, applications.filter(status=value).count()))
-    context = {"applications": applications, "counts": counts}
+      counts.append((label, applications.filter(status=value).count()))
+    upcoming = applications.filter(interview_on__gte=timezone.localdate()).order_by("interview_on")
+    context = {"applications": applications, "counts": counts, "upcoming": upcoming}
     return render(request, "applications/list.html", context)
 
 
