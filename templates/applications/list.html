@@ -2,6 +2,11 @@
 
 {% block content %}
   <h2>My Applications</h2>
+  {% for application in upcoming %}
+  <div class="alert alert-warning">
+    Interview with {{ application.company }} on {{ application.interview_on|date:"d.m.Y" }}
+  </div>
+{% endfor %}
   <div class="row mb-3">
     {% for label, total in counts %}
       <div class="col-6 col-md-3 mb-2">

@@ -15,6 +15,7 @@ class Application(models.Model):
     city = models.CharField(max_length=100, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="applied")
     applied_on = models.DateField(null=True, blank=True)
+    interview_on = models.DateField(null=True, blank=True)
     job_link = models.URLField(blank=True)
     notes = models.TextField(blank=True)
 
