@@ -4,6 +4,8 @@ A Django web app to keep track of Ausbildung applications in one place.
 
 **Live demo:** https://mujtahid.pythonanywhere.com
 
+![Dashboard with status counts and interview reminders](docs/dashboard.png)
+
 ## Why I built this
 
 I am preparing to apply for an IT Ausbildung in Germany. With this project I want to show that I can work in a professional way, and prepare myself for bigger projects.
@@ -14,6 +16,7 @@ I am preparing to apply for an IT Ausbildung in Germany. With this project I wan
 - Add, view, edit and delete applications
 - Dashboard that counts applications by status (Applied, Interview, Offer, Rejected)
 - Each user can only see and change their own applications
+- Reminders for upcoming interviews
 - Automated tests for login protection and data access
 
 ## Built with
@@ -50,7 +53,7 @@ python manage.py test
 ## Next steps
 
 - German and English language support
-- Reminders for interviews and deadlines
+- Reminders for deadlines
 - CV and cover letter upload
 - REST API
 
