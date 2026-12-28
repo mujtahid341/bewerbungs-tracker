@@ -2,6 +2,16 @@
 
 {% block content %}
   <h2>My Applications</h2>
+  <div class="row mb-3">
+    {% for label, total in counts %}
+      <div class="col-6 col-md-3 mb-2">
+        <div class="card text-center p-3">
+          <h3>{{ total }}</h3>
+          <div>{{ label }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
   <a href="{% url 'application_add' %}" class="btn btn-primary mb-3">Add application</a>
   <table class="table">
     <tr><th>Company</th><th>City</th><th>Status</th></tr>
